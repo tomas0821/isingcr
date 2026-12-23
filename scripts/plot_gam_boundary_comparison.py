@@ -40,8 +40,8 @@ for name, code in [("Alajuela", "ALAJUELA|CENTRAL"), ("Mora", "SAN JOSE|MORA"), 
 ax.set_xlim(minx - pad, maxx + pad); ax.set_ylim(miny - pad, maxy + pad); ax.set_axis_off(); ax.set_aspect("equal")
 x0, y0 = minx - pad + 4000, miny - pad + 4000
 ax.plot([x0, x0 + 20000], [y0, y0], color="black", lw=2.5); ax.text(x0 + 10000, y0 + 1500, "20 km", ha="center", fontsize=8)
-ax.legend(handles=[Line2D([0], [0], color="black", lw=1.8, label="official GAM polygon (Plan GAM 2013--2030)"),
-                   Line2D([0], [0], color="#8a2e26", lw=1.4, ls="--", label="31-canton proxy boundary"),
+ax.legend(handles=[Line2D([0], [0], color="black", lw=1.8, label="official GAM polygon (Plan GAM 2013–2030)"),
+                   Line2D([0], [0], color="#8a2e26", lw=1.4, ls="--", label="31-canton proxy outline"),
                    Patch(facecolor="#f4d9d4", edgecolor="#b5b5b5", label="proxy GAM distrito (186)"),
                    Patch(facecolor="#e08a2d", edgecolor="#8a5a1a", label="proxy distrito with area-majority outside the polygon (24)"),
                    Patch(facecolor="none", edgecolor="#1f4e79", hatch="////", label="always wrong under the proxy model (all 16 seeds)")],

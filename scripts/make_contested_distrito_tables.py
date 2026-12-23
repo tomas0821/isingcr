@@ -36,7 +36,7 @@ def title(s):
 def tex_table(sub, score_col, score_label, caption, label):
     lines = [r"\begin{table*}[htbp]", r"\centering", r"\caption{" + caption + "}", r"\label{" + label + "}",
              r"\begin{tabular}{llllcccr}", r"\toprule",
-             r"Province & Canton & Distrito & Real side & GAM proxy & GAM boundary & IDS $z$ & " + score_label + r" \\",
+             r"Province & Canton & Distrito & Real side & GAM proxy & Interface & IDS $z$ & " + score_label + r" \\",
              r"\midrule"]
     for _, r in sub.iterrows():
         lines.append(f"{title(r.prov)} & {title(r.canton)} & {title(r.distrito)} & {r.side} & "
@@ -51,7 +51,7 @@ t1 = tex_table(top_ms, "multistability", "Multistability",
                "The " + str(len(top_ms)) + " contested distritos under the fitted 2026 geography+GAM model: "
                "every distrito with multistability score $=\\min(\\text{error rate}, 1-\\text{error rate}) "
                "\\geq 3/16$ across the 16 pooled seeds at $T=1.008$ (0.5 would be an even 8--8 split). "
-               "``Real side'' is the distrito's actual 2026 outcome; ``GAM boundary'' marks a distrito with "
+               "``Real side'' is the distrito's actual 2026 outcome; ``Interface'' marks a distrito with "
                "at least one neighbor of the opposite GAM-proxy status; IDS $z$ is the MIDEPLAN composite. "
                "Place names follow the accent-stripped TSE export.",
                "tab:contested")

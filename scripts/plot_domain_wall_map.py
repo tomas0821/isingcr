@@ -99,9 +99,9 @@ for i, (ax, year) in enumerate(zip(axes, YEARS)):
 
 handles = [
     plt.matplotlib.lines.Line2D([0], [0], color="black", linewidth=1.3,
-                                 label="GAM boundary (canton-level proxy)"),
+                                 label="GAM outline (canton-level proxy)"),
     plt.matplotlib.lines.Line2D([0], [0], color="#1a6fb0", linewidth=1.1, linestyle="--",
-                                 label="official GAM boundary (Plan GAM 2013–2030)"),
+                                 label="official GAM polygon (Plan GAM 2013–2030)"),
 ]
 fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False,
            bbox_to_anchor=(0.46, 0.0), fontsize=9)
