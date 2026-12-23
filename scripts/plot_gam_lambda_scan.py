@@ -65,34 +65,42 @@ gl, ga, gs = np.array(gam).T
 ol, oa, _ = np.array(own).T
 print("GAM ceiling:", gam_ceiling, "lambda*:", gl[np.argmax(ga)], "peak:", ga.max())
 
-fig, ax = plt.subplots(figsize=(6.4, 4.2))
-ax.errorbar(gl, 100 * ga, yerr=100 * gs, fmt="o-", color="tab:red", capsize=3,
-            label="GAM (capital region, $h_i=\\pm1$)")
-ax.plot(ol, 100 * oa, "s--", color="tab:gray", label="own vote margin (circular)")
+# Single-column size (Physica A revision 1, Reviewer 2: "slightly reducing the size of Fig. 6"):
+# drawn at the printed width of one 5p column (252 pt = 3.5 in) so fonts print at their set size.
+plt.rcParams.update({"font.size": 7, "axes.labelsize": 7.5, "xtick.labelsize": 7,
+                     "ytick.labelsize": 7, "legend.fontsize": 6.3})
+fig, ax = plt.subplots(figsize=(3.5, 3.0))
+ax.errorbar(gl, 100 * ga, yerr=100 * gs, fmt="o-", color="tab:red", capsize=2, ms=3.5, lw=1.1,
+            elinewidth=0.8, label="GAM, capital region ($h_i=\\pm1$)")
+ax.plot(ol, 100 * oa, "s--", color="tab:gray", ms=3.5, lw=1.1, label="own margin (circular)")
 if ids:
     il, ia = np.array(ids).T
-    ax.plot(il, 100 * ia, "D-", color="tab:green", ms=5, label="development index (IDS, $z$-scored)")
+    ax.plot(il, 100 * ia, "D-", color="tab:green", ms=3, lw=1.1, label="development index (IDS)")
 if pol:
     pl, pa, ps = np.array(pol).T
-    ax.errorbar(pl, 100 * pa, yerr=100 * ps, fmt="^-", color="tab:blue", capsize=3, ms=5,
-                label="political continuity (2022 runoff margin)")
+    ax.errorbar(pl, 100 * pa, yerr=100 * ps, fmt="^-", color="tab:blue", capsize=2, ms=3.5, lw=1.1,
+                elinewidth=0.8, label="political continuity (2022 runoff)")
     print("political: lambda*:", pl[np.argmax(pa)], "peak:", pa.max())
-ax.axhline(100 * gam_ceiling, color="tab:red", ls=":", lw=1)
-ax.text(0.22, 100 * gam_ceiling + 0.4, f"GAM ceiling {100*gam_ceiling:.1f}%", color="tab:red",
-        fontsize=8, ha="left", va="bottom")
-ax.axhline(100 * own_ceiling, color="tab:gray", ls=":", lw=1)
-ax.text(0.22, 100 * own_ceiling - 0.5, "own-margin ceiling 99.8%", color="tab:gray",
-        fontsize=8, ha="left", va="top")
-ax.axhline(100 * base["best_accuracy"], color="k", ls="-.", lw=0.8)
-ax.text(0.22, 100 * base["best_accuracy"] - 0.5, "geography only (λ = 0)", fontsize=8, va="top")
+xmax = (max(p[0] for p in pol) * 1.3) if pol else 9
+ax.axhline(100 * gam_ceiling, color="tab:red", ls=":", lw=0.9)
+ax.text(0.215, 100 * gam_ceiling + 0.5, "GAM ceiling", color="tab:red",
+        fontsize=6.3, ha="left", va="bottom")
+ax.axhline(100 * own_ceiling, color="tab:gray", ls=":", lw=0.9)
+ax.text(0.215, 100 * own_ceiling - 0.6, "own-margin ceiling", color="tab:gray",
+        fontsize=6.3, ha="left", va="top", zorder=5,
+        bbox=dict(facecolor="white", edgecolor="none", pad=0.4))
+ax.axhline(100 * base["best_accuracy"], color="k", ls="-.", lw=0.7)
+ax.text(xmax / 1.08, 100 * base["best_accuracy"] - 0.6, "geography only ($\\lambda=0$)",
+        fontsize=6.3, ha="right", va="top")
 ax.axvline(gl[np.argmax(ga)], color="tab:red", lw=0.6, alpha=0.4)
-ax.text(gl[np.argmax(ga)] + 0.1, 70, r"$\lambda^{*}$", color="tab:red", fontsize=10)
+ax.text(gl[np.argmax(ga)] * 1.06, 62.8, r"$\lambda^{*}$", color="tab:red", fontsize=7.5, va="bottom")
 ax.set_xlabel(r"field weight $\lambda$ (units of mean $J_{ij}$, log scale)")
-ax.set_ylabel("best-fit alignment with real 2026 map (%)")
-ax.set_xscale("log"); ax.set_xlim(0.2, (max(p[0] for p in pol) * 1.3) if pol else 9)
-ax.set_ylim(64, 101)
-ax.legend(loc="lower right", fontsize=8)
-ax.grid(alpha=0.25)
+ax.set_ylabel("best-fit alignment with 2026 map (%)")
+ax.set_xscale("log"); ax.set_xlim(0.2, xmax)
+ax.set_ylim(62, 101)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False,
+          handlelength=2.0, columnspacing=1.0, labelspacing=0.3, borderaxespad=0.2)
+ax.grid(alpha=0.25, lw=0.5)
 fig.tight_layout()
-fig.savefig(OUT, dpi=400)
+fig.savefig(OUT, dpi=600)
 print("wrote", OUT)
